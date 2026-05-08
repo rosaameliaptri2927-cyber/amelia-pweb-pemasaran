@@ -78,7 +78,7 @@ function checkout() {
     if (cart.length === 0) return;
     
     const cartData = encodeURIComponent(JSON.stringify(cart));
-    window.location.href = `payment.html?cart=${cartData}`;
+    window.location.href = `/payment?cart=${cartData}`;
 }
 
 document.addEventListener('DOMContentLoaded', renderCart);

@@ -4,7 +4,7 @@ function Icon({ iconName }) {
       <div 
         className="w-14 h-14 rounded-xl flex items-center justify-center mb-4 bg-[var(--secondary-color)]"
         data-name="icon"
-        data-file="components/Icon.js"
+        data-file="components/icon.js"
       >
         <div className={`icon-${iconName} text-2xl text-[var(--primary-color)]`}></div>
       </div>

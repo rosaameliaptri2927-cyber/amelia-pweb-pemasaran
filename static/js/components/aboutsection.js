@@ -5,7 +5,7 @@ function AboutSection() {
         id="tentang-toko"
         className="section-spacing min-h-screen flex items-center"
         data-name="about-section"
-        data-file="components/AboutSection.js"
+        data-file="components/aboutsection.js"
       >
         <div className="container mx-auto px-6">
           <div className="max-w-6xl mx-auto bg-[var(--card-bg)] rounded-3xl p-12">

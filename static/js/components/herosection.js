@@ -12,7 +12,7 @@ function HeroSection() {
         id="beranda"
         className="pt-32 pb-20 min-h-screen flex items-center"
         data-name="hero-section"
-        data-file="components/HeroSection.js"
+        data-file="components/herosection.js"
       >
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto bg-black rounded-3xl p-16 text-center">

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produk - MUSICA JAYA ELEKTRONIK</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Detail Produk - MUSICA JAYA ELEKTRONIK</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body>
     <header class="header">
@@ -17,21 +17,22 @@
                     </div>
                 </div>
                 <div class="header-actions">
-                    <a href="cart.html" class="btn-back">Keranjang</a>
-                    <a href="index.html" class="btn-back">Beranda</a>
+                    <a href="/cart" class="btn-back">Keranjang</a>
+                    <a href="/products" class="btn-back">Produk</a>
                 </div>
             </div>
         </div>
     </header>
 
-    <section class="products-page">
+    <section class="product-detail">
         <div class="container">
-            <div class="products-header">
-                <h2>Produk (Detail View)</h2>
-                <p>Daftar lengkap produk kami dengan detail harga yang ter-update (2 Desember 2025).</p>
+            <div class="detail-grid">
+                <div class="detail-images">
+                    <div class="main-image" id="mainImage"></div>
+                    <div class="thumbnail-images" id="thumbnails"></div>
+                </div>
+                <div class="detail-info" id="productInfo"></div>
             </div>
-
-            <div class="product-list" id="productList"></div>
         </div>
     </section>
 
@@ -39,6 +40,6 @@
         <p>&copy; 2025 MUSICA JAYA ELEKTRONIK. All rights reserved.</p>
     </footer>
 
-    <script src="products.js"></script>
+    <script src="{{ url_for('static', filename='js/product-detail.js') }}"></script>
 </body>
 </html>

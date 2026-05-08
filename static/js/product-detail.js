@@ -5,8 +5,8 @@ const products = [
         description: 'Kipas angin berkualitas, hemat energi, 3 kecepatan, bahan kuat, cocok untuk rumah & kantor.',
         price: 250000,
         images: [
-            'Gambar web/kipas angin1.jpg',
-            'Gambar web/kps angin hj2.jpg'
+            '/static/img/gambar_web/kipas_angin1.jpg',
+            '/static/img/gambar_web/kps_angin_hj2.jpg'
         ],
         specs: {
             'Merek': 'MASPION DAN YASAKA',
@@ -21,8 +21,8 @@ const products = [
         description: 'Speaker audio berkualitas untuk kebutuhan hiburan.',
         price: 2849000,
         images: [
-            'Gambar web/speaker 1.jpg',
-            'Gambar web/spek mer.jpg'
+            '/static/img/gambar_web/speaker_1.jpg',
+            '/static/img/gambar_web/spek_mer.jpg'
         ],
         specs: {
             'Merek': 'POLYTRON',
@@ -37,7 +37,7 @@ const products = [
         description: 'Kompor gas 1 tungku, efisien, mudah dibersihkan, dengan desain modern.',
         price: 369000,
         images: [
-            'Gambar web/kompor.jpg',
+            '/static/img/gambar_web/kompor.jpg',
         ],
         specs: {
             'Merek': 'RINNAI',
@@ -52,7 +52,7 @@ const products = [
         description: 'Rice cooker ukuran sedang, multifungsi untuk memasak nasi dan mengukus makanan.',
         price: 262000,
         images: [
-            'Gambar web/ricecookermrh.jpg',
+            '/static/img/gambar_web/ricecookermrh.jpg',
         ],
         specs: {
             'Merek': 'MIYAKO,COSMOS,',
@@ -67,7 +67,7 @@ const products = [
         description: 'Antena TV outdoor untuk sinyal yang lebih baik dan stabil.',
         price: 205000,
         images: [
-            'Gambar web/antena.jpg',
+            '/static/img/gambar_web/antena.jpg',
         ],
         specs: {
             'Merek': 'AZ/GX(UNIVERSAL)',
@@ -82,7 +82,7 @@ const products = [
         description: 'Konduktivitas tinggi, isolasi tahan panas, mudah dipasang aman untuk instalasi',
         price: 1503000,
         images: [
-            'Gambar web/mesincuci.jpg',
+            '/static/img/gambar_web/mesincuci.jpg',
         ],
         specs: {
             'Merek': 'LG',
@@ -97,7 +97,7 @@ const products = [
         description: 'TV LED dengan built-in speaker disamping,dilenkapi dengan cinemaxaudio,HDMI port USB movie.',
         price: 1850000,
         images: [
-            'Gambar web/tv.jpg',
+            '/static/img/gambar_web/tv.jpg',
             
         ],
         specs: {
@@ -112,8 +112,8 @@ const products = [
         description: '3 tombol kecepatan+pulse, dilengkapi dengan penggiling bumbu',
         price: 307000,
         images: [
-            'Gambar web/blender.jpg',
-            'Gambar web/blender miyako putih.jpg'
+            '/static/img/gambar_web/blender.jpg',
+            '/static/img/gambar_web/blender_miyako_putih.jpg'
         ],
         specs: {
             'Merek': 'MIYAKO',
@@ -128,7 +128,7 @@ const products = [
         description: 'Dengan pembekuan cepat, Suhu pendinginstabil.',
         price: 2079000,
         images: [
-            'Gambar web/Kulkas.jpg',
+            '/static/img/gambar_web/kulkas.jpg',
             
         ],
         specs: {
@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const product = products.find(p => p.id === productId);
     
     if (!product) {
-        window.location.href = 'products.html';
+        window.location.href = '/products';
         return;
     }
     
@@ -185,9 +185,9 @@ document.addEventListener('DOMContentLoaded', function() {
             ${specsHTML}
         </div>
         <div class="detail-actions">
-            <a href="products.html" class="btn btn-secondary">Kembali ke Produk</a>
+            <a href="/products" class="btn btn-secondary">Kembali ke Produk</a>
             <button class="btn btn-secondary" onclick="addToCart()">Masukkan Keranjang</button>
-            <a href="payment.html?id=${product.id}" class="btn btn-primary">Beli Sekarang</a>
+            <a href="/payment?id=${product.id}" class="btn btn-primary">Beli Sekarang</a>
         </div>
     `;
 });

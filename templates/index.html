@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MUSICA JAYA ELEKTRONIK - Your Music & Electronics Partner</title>
     <meta name="description" content="Toko elektronik terpercaya dengan produk berkualitas, penawaran terbaik, dan layanan purna jual yang dapat Anda andalkan.">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body>
     <header class="header">
@@ -18,14 +18,14 @@
                         <p>Your Music & Electronics Partner</p>
                     </div>
                 </div>
-                <a href="cart.html" class="cart-btn">
+                <a href="/cart" class="cart-btn">
                     <span class="icon-cart">🛒</span>
                 </a>
             </div>
             <nav class="nav">
                 <a href="#beranda">Beranda</a>
                 <a href="#tentang-toko">Tentang Toko</a>
-                <a href="products.html">Produk</a>
+                <a href="/products">Produk</a>
                 <a href="#kontak">Kontak</a>
                 <a href="#pengembang">Pengembang</a>
             </nav>
@@ -38,7 +38,7 @@
                 <h2>SOLUSI LENGKAP KEBUTUHAN ELEKTRONIK ANDA</h2>
                 <p>Temukan produk berkualitas, penawaran terbaik, dan layanan purna jual yang dapat Anda andalkan. Jelajahi kategori kami dan temukan perangkat yang cocok untuk rumah Anda.</p>
                 <div class="hero-buttons">
-                    <a href="products.html" class="btn btn-primary">Lihat Produk</a>
+                    <a href="/products" class="btn btn-primary">Lihat Produk</a>
                     <a href="#kontak" class="btn btn-secondary">Hubungi Kami</a>
                 </div>
                 <p class="hero-note">Gratis konsultasi produk & cek garansi.</p>
@@ -67,7 +67,7 @@
         <div class="container">
             <div class="about-content">
                 <div class="about-image">
-                    <img src="Gambar web/tentang toko.jpg" alt="Toko">
+                    <img src="{{ url_for('static', filename='img/gambar_web/tentang_toko.jpg') }}" alt="Toko">
                 </div>
                 <div class="about-text">
                     <h2>Selamat Datang di Toko Elektronik MUSICA JAYA</h2>
@@ -85,7 +85,7 @@
             </div>
             <div class="recommended-grid" id="recommendedProducts"></div>
             <div class="recommended-footer">
-                <a href="products.html" class="btn btn-primary">Tampilkan Lebih Banyak</a>
+                <a href="/products" class="btn btn-primary">Tampilkan Lebih Banyak</a>
             </div>
         </div>
     </section>
@@ -120,7 +120,7 @@
                         </div>
                     </div>
                     <div class="contact-image">
-                        <img src="Gambar web/kontak.jpg" alt="Kontak Kami">
+                        <img src="{{ url_for('static', filename='img/gambar_web/kontak.jpg') }}" alt="Kontak Kami">
                         
                     </div>
                 </div>
@@ -135,7 +135,7 @@
                 <div class="team-members-grid">
                     <div class="team-member-card team-color-1">
                         <div class="team-member-frame">
-                            <img src="orang/Amel.jpg" alt="Amel">
+                            <img src="{{ url_for('static', filename='img/orang/amel.jpg') }}" alt="Amel">
                         </div>
                         <h3 class="team-member-name">Amel</h3>
                         <p class="team-member-role">Design & Pengembang</p>
@@ -147,7 +147,7 @@
 
                     <div class="team-member-card team-color-2">
                         <div class="team-member-frame">
-                            <img src="orang/WhatsApp Image 2025-06-20 at 17.56.33_cef6c8a8.jpg" alt="Alifin">
+                            <img src="{{ url_for('static', filename='img/orang/whatsapp_image_2025-06-20_at_17.56.33_cef6c8a8.jpg') }}" alt="Alifin">
                         </div>
                         <h3 class="team-member-name">Alfin</h3>
                         <p class="team-member-role">Web Developer</p>
@@ -159,7 +159,7 @@
 
                     <div class="team-member-card team-color-3">
                         <div class="team-member-frame">
-                            <img src="orang/Reno.jpg" alt="Reno">
+                            <img src="{{ url_for('static', filename='img/orang/reno.jpg') }}" alt="Reno">
                         </div>
                         <h3 class="team-member-name">Reno</h3>
                         <p class="team-member-role">Web Developer</p>
@@ -171,7 +171,7 @@
 
                     <div class="team-member-card team-color-4">
                         <div class="team-member-frame">
-                            <img src="orang/Rita.jpg" alt="Rita">
+                            <img src="{{ url_for('static', filename='img/orang/rita.jpg') }}" alt="Rita">
                         </div>
                         <h3 class="team-member-name">Rita</h3>
                         <p class="team-member-role">Designer</p>
@@ -183,7 +183,7 @@
 
                     <div class="team-member-card team-color-5">
                         <div class="team-member-frame">
-                            <img src="orang/Sri wulandari.jpg" alt="Sri Wulandari">
+                            <img src="{{ url_for('static', filename='img/orang/sri_wulandari.jpg') }}" alt="Sri Wulandari">
                         </div>
                         <h3 class="team-member-name">Sri Wulandari</h3>
                         <p class="team-member-role">Desain web</p>
@@ -201,7 +201,7 @@
         <p>&copy; 2025 MUSICA JAYA ELEKTRONIK. All rights reserved.</p>
     </footer>
 
-    <script src="script.js"></script>
-    <script src="recommended.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/recommended.js') }}"></script>
 </body>
 </html>

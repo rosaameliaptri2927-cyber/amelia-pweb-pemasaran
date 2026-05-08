@@ -5,7 +5,7 @@ function ContactSection() {
         id="kontak"
         className="section-spacing min-h-screen flex items-center"
         data-name="contact-section"
-        data-file="components/ContactSection.js"
+        data-file="components/contactsection.js"
       >
         <div className="container mx-auto px-6">
           <div className="max-w-6xl mx-auto bg-[var(--card-bg)] rounded-3xl p-12">
