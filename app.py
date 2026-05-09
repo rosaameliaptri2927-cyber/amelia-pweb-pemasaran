@@ -1,9 +1,20 @@
 import io
 import os
 from datetime import datetime
-from flask import Flask, jsonify, render_template, request, send_file
+from flask import (
+    Flask,
+    flash,
+    jsonify,
+    redirect,
+    render_template,
+    request,
+    send_file,
+    session,
+    url_for,
+)
 import mysql.connector
 from reportlab.pdfgen import canvas
+from werkzeug.utils import secure_filename
 
 
 def get_db_connection():
@@ -17,6 +28,28 @@ def get_db_connection():
 
 
 app = Flask(__name__)
+app.secret_key = os.getenv("FLASK_SECRET_KEY", "dev-secret-key")
+
+UPLOAD_FOLDER = os.path.join(app.root_path, "static", "img", "gambar_web")
+ALLOWED_IMAGE_EXTENSIONS = {"jpg", "jpeg", "png", "webp", "gif"}
+
+
+def is_allowed_image(filename):
+    if not filename or "." not in filename:
+        return False
+    ext = filename.rsplit(".", 1)[1].lower()
+    return ext in ALLOWED_IMAGE_EXTENSIONS
+
+
+def is_admin_logged_in():
+    return session.get("admin_id") is not None
+
+
+def require_admin():
+    if not is_admin_logged_in():
+        flash("Silakan login sebagai admin.", "error")
+        return redirect(url_for("admin_login"))
+    return None
 
 
 @app.route("/")
@@ -42,6 +75,231 @@ def cart():
 @app.route("/payment")
 def payment():
     return render_template("payment.html")
+
+
+@app.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+    if is_admin_logged_in():
+        return redirect(url_for("admin_dashboard"))
+
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "").strip()
+
+        if not username or not password:
+            flash("Username dan password wajib diisi.", "error")
+            return render_template("admin-login.html")
+
+        conn = None
+        cursor = None
+        try:
+            conn = get_db_connection()
+            cursor = conn.cursor(dictionary=True)
+            cursor.execute(
+                "SELECT id, username FROM admin WHERE username = %s AND password = %s",
+                (username, password),
+            )
+            admin = cursor.fetchone()
+        except mysql.connector.Error as exc:
+            flash(f"Gagal login: {exc}", "error")
+            return render_template("admin-login.html")
+        finally:
+            if cursor is not None:
+                cursor.close()
+            if conn is not None:
+                conn.close()
+
+        if not admin:
+            flash("Username atau password salah.", "error")
+            return render_template("admin-login.html")
+
+        session["admin_id"] = admin["id"]
+        session["admin_username"] = admin["username"]
+        flash("Login berhasil.", "success")
+        return redirect(url_for("admin_dashboard"))
+
+    return render_template("admin-login.html")
+
+
+@app.route("/admin/logout")
+def admin_logout():
+    session.pop("admin_id", None)
+    session.pop("admin_username", None)
+    flash("Logout berhasil.", "success")
+    return redirect(url_for("admin_login"))
+
+
+@app.route("/admin/dashboard")
+def admin_dashboard():
+    guard = require_admin()
+    if guard:
+        return guard
+
+    conn = None
+    cursor = None
+    products = []
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("SELECT * FROM products ORDER BY id DESC")
+        products = cursor.fetchall()
+    except mysql.connector.Error as exc:
+        flash(f"Gagal memuat produk: {exc}", "error")
+    finally:
+        if cursor is not None:
+            cursor.close()
+        if conn is not None:
+            conn.close()
+
+    return render_template("admin-dashboard.html", products=products)
+
+
+@app.route("/admin/add-product", methods=["GET", "POST"])
+def admin_add_product():
+    guard = require_admin()
+    if guard:
+        return guard
+
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        price = request.form.get("price", "").strip()
+        description = request.form.get("description", "").strip()
+        stock = request.form.get("stock", "").strip()
+        image_file = request.files.get("image")
+
+        if not name or not price or not description or not stock:
+            flash("Semua field wajib diisi.", "error")
+            return render_template("admin-add-product.html")
+
+        if not image_file or image_file.filename == "":
+            flash("Gambar produk wajib diupload.", "error")
+            return render_template("admin-add-product.html")
+
+        if not is_allowed_image(image_file.filename):
+            flash("Format gambar tidak didukung.", "error")
+            return render_template("admin-add-product.html")
+
+        os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+        filename = secure_filename(image_file.filename)
+        save_path = os.path.join(UPLOAD_FOLDER, filename)
+        image_file.save(save_path)
+
+        conn = None
+        cursor = None
+        try:
+            conn = get_db_connection()
+            cursor = conn.cursor()
+            cursor.execute(
+                "INSERT INTO products (name, price, description, stock, image) VALUES (%s, %s, %s, %s, %s)",
+                (name, price, description, stock, filename),
+            )
+            conn.commit()
+            flash("Produk berhasil ditambah.", "success")
+            return redirect(url_for("admin_dashboard"))
+        except mysql.connector.Error as exc:
+            flash(f"Gagal menambah produk: {exc}", "error")
+        finally:
+            if cursor is not None:
+                cursor.close()
+            if conn is not None:
+                conn.close()
+
+    return render_template("admin-add-product.html")
+
+
+@app.route("/admin/edit-product/<int:product_id>", methods=["GET", "POST"])
+def admin_edit_product(product_id):
+    guard = require_admin()
+    if guard:
+        return guard
+
+    conn = None
+    cursor = None
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("SELECT * FROM products WHERE id = %s", (product_id,))
+        product = cursor.fetchone()
+    except mysql.connector.Error as exc:
+        flash(f"Gagal memuat produk: {exc}", "error")
+        return redirect(url_for("admin_dashboard"))
+    finally:
+        if cursor is not None:
+            cursor.close()
+        if conn is not None:
+            conn.close()
+
+    if not product:
+        flash("Produk tidak ditemukan.", "error")
+        return redirect(url_for("admin_dashboard"))
+
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        price = request.form.get("price", "").strip()
+        description = request.form.get("description", "").strip()
+        stock = request.form.get("stock", "").strip()
+        image_file = request.files.get("image")
+        filename = product.get("image")
+
+        if not name or not price or not description or not stock:
+            flash("Semua field wajib diisi.", "error")
+            return render_template("admin-edit-product.html", product=product)
+
+        if image_file and image_file.filename:
+            if not is_allowed_image(image_file.filename):
+                flash("Format gambar tidak didukung.", "error")
+                return render_template("admin-edit-product.html", product=product)
+
+            os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+            filename = secure_filename(image_file.filename)
+            image_file.save(os.path.join(UPLOAD_FOLDER, filename))
+
+        conn = None
+        cursor = None
+        try:
+            conn = get_db_connection()
+            cursor = conn.cursor()
+            cursor.execute(
+                "UPDATE products SET name = %s, price = %s, description = %s, stock = %s, image = %s WHERE id = %s",
+                (name, price, description, stock, filename, product_id),
+            )
+            conn.commit()
+            flash("Produk berhasil diedit.", "success")
+            return redirect(url_for("admin_dashboard"))
+        except mysql.connector.Error as exc:
+            flash(f"Gagal mengedit produk: {exc}", "error")
+        finally:
+            if cursor is not None:
+                cursor.close()
+            if conn is not None:
+                conn.close()
+
+    return render_template("admin-edit-product.html", product=product)
+
+
+@app.route("/admin/delete-product/<int:product_id>", methods=["POST"])
+def admin_delete_product(product_id):
+    guard = require_admin()
+    if guard:
+        return guard
+
+    conn = None
+    cursor = None
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM products WHERE id = %s", (product_id,))
+        conn.commit()
+        flash("Produk berhasil dihapus.", "success")
+    except mysql.connector.Error as exc:
+        flash(f"Gagal menghapus produk: {exc}", "error")
+    finally:
+        if cursor is not None:
+            cursor.close()
+        if conn is not None:
+            conn.close()
+
+    return redirect(url_for("admin_dashboard"))
 
 
 @app.route("/api/products", methods=["GET"])
