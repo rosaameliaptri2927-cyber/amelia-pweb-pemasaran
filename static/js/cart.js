@@ -49,10 +49,14 @@ function renderCart() {
     cartItems.innerHTML = cart.map(item => {
         totalItems += item.quantity;
         totalPrice += item.price * item.quantity;
+
+        const imagePath = item.image && item.image.startsWith('/static/')
+            ? item.image
+            : `/static/img/gambar_web/${item.image || ''}`;
         
         return `
             <div class="cart-item">
-                <img src="${item.image}" alt="${item.name}">
+                <img src="${imagePath}" alt="${item.name}">
                 <div class="cart-item-info">
                     <h3>${item.name}</h3>
                     <p class="cart-item-price">Rp. ${item.price.toLocaleString('id-ID')}</p>

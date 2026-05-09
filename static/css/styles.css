@@ -457,7 +457,7 @@ html {
 
 .recommended-card img {
     width: 100%;
-    height: 200px;
+    height: 188px;
     object-fit: cover;
     border-radius: 12px;
     background: #fff;
@@ -529,8 +529,8 @@ html {
 }
 
 .product-img {
-    width: 120px;
-    height: 120px;
+    width: 116px;
+    height: 116px;
     object-fit: cover;
     border-radius: 12px;
     background: #fff;
@@ -544,6 +544,23 @@ html {
 .product-info p {
     color: var(--gray);
     font-size: 14px;
+}
+
+.stock-text {
+    color: #00d084;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.stock-text--out {
+    color: #ef4444;
+}
+
+.btn:disabled,
+.btn[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
 }
 
 .product-actions {
@@ -647,6 +664,24 @@ html {
 .detail-actions {
     display: flex;
     gap: 16px;
+}
+
+.product-detail-card {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    background: var(--card);
+    border-radius: 24px;
+    padding: 32px;
+    align-items: start;
+}
+
+.detail-image {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 16px;
+    background: #fff;
 }
 
 .payment-container {
@@ -990,6 +1025,18 @@ html {
     }
     
     .product-img {
+        margin: 0 auto;
+    }
+
+    .product-detail-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .detail-image {
+        width: 100%;
+        max-width: 280px;
+        height: 220px;
         margin: 0 auto;
     }
     

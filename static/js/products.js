@@ -53,6 +53,9 @@ document.addEventListener('DOMContentLoaded', function () {
                         <h3>${product.name}</h3>
 
                         <p>${product.description}</p>
+                        <p class="stock-text">
+                            ${product.stock > 0 ? `Stok: ${product.stock}` : '<span class="stock-text--out">Stok Habis</span>'}
+                        </p>
 
                     </div>
 
@@ -74,6 +77,8 @@ document.addEventListener('DOMContentLoaded', function () {
                                 Lihat Detail
                             </a>
 
+                            ${product.stock > 0
+                                ? `
                             <button
                                 class="btn btn-secondary btn-small"
                                 onclick='addToCart(${JSON.stringify(product)})'
@@ -87,6 +92,23 @@ document.addEventListener('DOMContentLoaded', function () {
                             >
                                 Beli
                             </a>
+                                `
+                                : `
+                            <button
+                                class="btn btn-secondary btn-small"
+                                disabled
+                            >
+                                Stok Habis
+                            </button>
+
+                            <button
+                                class="btn btn-primary btn-small"
+                                disabled
+                            >
+                                Tidak Tersedia
+                            </button>
+                                `
+                            }
 
                         </div>
 
