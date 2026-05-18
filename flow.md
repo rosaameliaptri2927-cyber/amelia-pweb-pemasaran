@@ -1,4 +1,4 @@
-# Alur Aplikasi (Bahasa Gampang)
+# Flow Aplikasi
 
 ## 1) Masuk Website
 - User buka halaman utama.
@@ -42,7 +42,7 @@
 
 ---
 
-# Alur Admin (Bahasa Gampang)
+# Flow Admin Page/Panel
 
 ## 1) Login Admin
 - Admin buka halaman login.
@@ -71,8 +71,7 @@
 - Produk hilang dari database.
 
 ---
-
-# Ringkas Banget (Mode Bayi)
+# Summary 
 - User lihat barang.
 - User pilih barang.
 - User masukin keranjang.
