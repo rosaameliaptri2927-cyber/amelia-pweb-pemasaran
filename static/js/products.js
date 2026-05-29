@@ -1,44 +1,44 @@
-function addToCart(product) {
+function addToCart(product) { // Tambahkan produk ke keranjang
 
-    const cart =
-        JSON.parse(localStorage.getItem('cart') || '[]');
+    const cart = // Ambil data keranjang
+        JSON.parse(localStorage.getItem('cart') || '[]'); // Parse localStorage
 
-    const existingItem =
-        cart.find(item => item.id === product.id);
+    const existingItem = // Cari item yang sama
+        cart.find(item => item.id === product.id); // Cocokkan ID
 
-    if (existingItem) {
-        existingItem.quantity += 1;
-    } else {
-        cart.push({
-            ...product,
-            quantity: 1
-        });
-    }
+    if (existingItem) { // Jika sudah ada
+        existingItem.quantity += 1; // Tambah qty
+    } else { // Jika belum ada
+        cart.push({ // Simpan produk baru
+            ...product, // Salin data produk
+            quantity: 1 // Qty awal
+        }); // End push
+    } // End if
 
-    localStorage.setItem('cart', JSON.stringify(cart));
+    localStorage.setItem('cart', JSON.stringify(cart)); // Simpan ke localStorage
 
-    alert('Produk berhasil ditambahkan ke keranjang!');
-}
+    alert('Produk berhasil ditambahkan ke keranjang!'); // Notifikasi
+} // End addToCart
 
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function () { // Jalankan setelah DOM siap
 
-    const productList =
-        document.getElementById('productList');
+    const productList = // Target list produk
+        document.getElementById('productList'); // Ambil elemen
 
-    fetch('/api/products')
+    fetch('/api/products') // Ambil produk dari backend
 
-        .then(response => response.json())
+        .then(response => response.json()) // Parse JSON
 
-        .then(products => {
+        .then(products => { // Data produk dari DB
 
-            productList.innerHTML = '';
+            productList.innerHTML = ''; // Kosongkan list
 
-            products.forEach(product => {
+            products.forEach(product => { // Loop produk
 
-                const productItem =
-                    document.createElement('div');
+                const productItem = // Buat container item
+                    document.createElement('div'); // Element div
 
-                productItem.className = 'product-item';
+                productItem.className = 'product-item'; // Class untuk styling
 
                 productItem.innerHTML = `
 
@@ -113,21 +113,21 @@ document.addEventListener('DOMContentLoaded', function () {
                         </div>
 
                     </div>
-                `;
+                `; // End template
 
-                productList.appendChild(productItem);
+                productList.appendChild(productItem); // Masukkan ke list
 
-            });
+            }); // End loop produk
 
-        })
+        }) // End render produk
 
-        .catch(error => {
+        .catch(error => { // Tangani error fetch
 
-            console.error(error);
+            console.error(error); // Log error
 
-            productList.innerHTML = `
-                <p>Gagal mengambil data produk.</p>
-            `;
-        });
+            productList.innerHTML = ` // Tampilkan error UI
+                <p>Gagal mengambil data produk.</p> // Pesan error
+            `; // End error UI
+        }); // End catch
 
-});
+}); // End DOMContentLoaded

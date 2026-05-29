@@ -1,24 +1,24 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const params = new URLSearchParams(window.location.search);
-    const productId = params.get('id');
+document.addEventListener('DOMContentLoaded', function() { // Jalankan saat DOM siap
+    const params = new URLSearchParams(window.location.search); // Ambil query string
+    const productId = params.get('id'); // Ambil id produk
 
-    if (!productId) {
-        window.location.href = '/products';
-        return;
-    }
+    if (!productId) { // Jika tidak ada id
+        window.location.href = '/products'; // Redirect ke list produk
+        return; // Stop eksekusi
+    } // End if
 
-    fetch(`/api/products/${productId}`)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Produk tidak ditemukan');
-            }
-            return response.json();
-        })
-        .then(product => {
-            const detailContainer = document.getElementById('productDetail');
-            const imagePath = product.image
-                ? `/static/img/gambar_web/${product.image}`
-                : '/static/img/gambar_web/tentang_toko.jpg';
+    fetch(`/api/products/${productId}`) // Ambil detail produk dari backend
+        .then(response => { // Cek response
+            if (!response.ok) { // Jika gagal
+                throw new Error('Produk tidak ditemukan'); // Lempar error
+            } // End if
+            return response.json(); // Parse JSON
+        }) // End response handler
+        .then(product => { // Data produk dari DB
+            const detailContainer = document.getElementById('productDetail'); // Target container detail
+            const imagePath = product.image // Tentukan path gambar
+                ? `/static/img/gambar_web/${product.image}` // Jika ada gambar
+                : '/static/img/gambar_web/tentang_toko.jpg'; // Fallback gambar
 
             detailContainer.innerHTML = `
                 <div class="product-detail-card">
@@ -45,36 +45,36 @@ document.addEventListener('DOMContentLoaded', function() {
                         </div>
                     </div>
                 </div>
-            `;
+            `; // End template
 
-            const addToCartBtn = document.getElementById('addToCartBtn');
-            if (addToCartBtn) {
-                addToCartBtn.addEventListener('click', () => addToCart(product, imagePath));
-            }
-        })
-        .catch(error => {
-            console.error(error);
-            const detailContainer = document.getElementById('productDetail');
-            detailContainer.innerHTML = '<p>Produk tidak ditemukan.</p>';
-        });
-});
+            const addToCartBtn = document.getElementById('addToCartBtn'); // Ambil tombol add
+            if (addToCartBtn) { // Jika tombol ada
+                addToCartBtn.addEventListener('click', () => addToCart(product, imagePath)); // Tambah ke cart
+            } // End if
+        }) // End render detail
+        .catch(error => { // Tangani error fetch
+            console.error(error); // Log error
+            const detailContainer = document.getElementById('productDetail'); // Target container
+            detailContainer.innerHTML = '<p>Produk tidak ditemukan.</p>'; // Pesan error
+        }); // End catch
+}); // End DOMContentLoaded
 
-function addToCart(product, imagePath) {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    const existingItem = cart.find(item => item.id === product.id);
+function addToCart(product, imagePath) { // Tambah produk ke keranjang
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]'); // Ambil cart
+    const existingItem = cart.find(item => item.id === product.id); // Cek item
 
-    if (existingItem) {
-        existingItem.quantity += 1;
-    } else {
-        cart.push({
-            id: product.id,
-            name: product.name,
-            price: product.price,
-            image: imagePath,
-            quantity: 1
-        });
-    }
+    if (existingItem) { // Jika sudah ada
+        existingItem.quantity += 1; // Tambah qty
+    } else { // Jika belum ada
+        cart.push({ // Tambah item baru
+            id: product.id, // ID produk
+            name: product.name, // Nama produk
+            price: product.price, // Harga produk
+            image: imagePath, // Gambar produk
+            quantity: 1 // Qty awal
+        }); // End push
+    } // End if
 
-    localStorage.setItem('cart', JSON.stringify(cart));
-    alert('Produk berhasil ditambahkan ke keranjang!');
-}
+    localStorage.setItem('cart', JSON.stringify(cart)); // Simpan cart
+    alert('Produk berhasil ditambahkan ke keranjang!'); // Notifikasi
+} // End addToCart
